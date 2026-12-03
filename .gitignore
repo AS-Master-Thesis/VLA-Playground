@@ -1,3 +1,6 @@
+# Dependencies and Submodules
+external/
+
 # Python
 __pycache__/
 *.py[cod]

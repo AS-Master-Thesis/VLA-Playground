@@ -39,3 +39,5 @@ uv pip install -r requirements.txt vcstool "setuptools<81"
 
 # 3. Import sibling/external repositories defined in a .repos file
 vcs import . < .repos
+git -C external/IsaacLab-Arena submodule update --init --recursive # recurse through submodules for Arena
+```

@@ -16,3 +16,17 @@ repositories:
     type: git
     url: https://github.com/unitreerobotics/unitree_rl_mjlab.git
     version: main
+
+  # Physical AI Tutorial by NVIDIA: 
+  
+  # IsaacLab-Arena plus submodules
+  external/IsaacLab-Arena:
+    type: git
+    url: https://github.com/isaac-sim/IsaacLab-Arena.git
+    version: release/0.2.1
+
+  # Isaac GR00T
+  external/Isaac-GR00T:
+    type: git
+    url: https://github.com/NVIDIA/Isaac-GR00T.git
+    version: 4b1dca9d88d2a0b9ea5a65aa61c82ff89f5c4f0e
