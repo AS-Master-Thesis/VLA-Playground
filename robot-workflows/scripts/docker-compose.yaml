@@ -1,0 +1,59 @@
+services:
+  gr00t:
+    working_dir: /workspace/gr00t
+
+    volumes:
+      - ./external/Isaac-GR00T:/workspace/gr00t
+      - ./external/IsaacLab-Arena:/workspace/arena
+      - ./robot-workflows/G1-LocoManip-Box-Workflow/models:/workspace/models
+      - ./robot-workflows/G1-LocoManip-Box-Workflow/datasets:/workspace/datasets
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface
+
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - HF_HOME=/root/.cache/huggingface
+
+    command: >
+      uv run python gr00t/eval/run_gr00t_server.py
+      --modality-config-path /workspace/arena/isaaclab_arena_gr00t/embodiments/g1/g1_sim_wbc_data_config.py
+      --model-path /workspace/models/locomanipulation_tutorial/checkpoint-20000
+      --embodiment-tag NEW_EMBODIMENT
+      --device cuda
+      --host 0.0.0.0
+      --port 5555
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.socket(); s.settimeout(2); s.connect(('127.0.0.1',5555)); s.close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 60s
+
+    restart: "no"
+
+  isaaclab_arena:
+    working_dir: /workspace/arena
+
+    volumes:
+      - ./external/IsaacLab-Arena:/workspace/arena
+      - ./robot-workflows/G1-LocoManip-Box-Workflow/datasets:/workspace/datasets
+      - ./robot-workflows/G1-LocoManip-Box-Workflow/models:/workspace/models
+      - ./robot-workflows/G1-LocoManip-Box-Workflow/eval:/workspace/eval
+
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - GR00T_HOST=gr00t
+      - GR00T_PORT=5555
+
+    command: >
+      python isaaclab_arena/evaluation/policy_runner.py
+      --viz kit
+      --policy_type isaaclab_arena_gr00t.policy.gr00t_remote_closedloop_policy.Gr00tRemoteClosedloopPolicy
+      --policy_config_yaml_path isaaclab_arena_gr00t/policy/config/g1_locomanip_gr00t_closedloop_config.yaml
+      --remote_host gr00t
+      --remote_port 5555
+      --num_steps 1500
+      --enable_cameras
+      galileo_g1_locomanip_pick_and_place
+      --object brown_box
+      --embodiment g1_wbc_joint
