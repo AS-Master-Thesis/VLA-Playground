@@ -23,8 +23,14 @@ uv run --frozen --no-sync ./tools/check_arena_pin.py \
 
 # Set the model checkpoint
 
-export G1_CHECKPOINT="$WORKFLOW_ROOT/outputs/g1/published-checkpoint"
-export G1_CHECKPOINT_SOURCE=published
+# export G1_CHECKPOINT="$WORKFLOW_ROOT/outputs/g1/published-checkpoint"
+# export G1_CHECKPOINT_SOURCE=published
+
+# export G1_CHECKPOINT="$WORKFLOW_ROOT/outputs/g1/training/checkpoint-5000"
+# export G1_CHECKPOINT_SOURCE=trained
+
+export G1_CHECKPOINT="$WORKFLOW_ROOT/outputs/g1/training/checkpoint-20000"
+export G1_CHECKPOINT_SOURCE=trained
 
 
 # Preflight checks to ensure versions, checkouts and observation/action format validation
