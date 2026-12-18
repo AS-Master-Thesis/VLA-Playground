@@ -1,6 +1,7 @@
 # Dependencies and Submodules
 external/
 robot-workflows/GR00T-E2E-Reference-Workflow/
+robot-workflows/G1-LocoManip-Box-Workflow/
 
 # Python
 __pycache__/
